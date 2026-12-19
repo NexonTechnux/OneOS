@@ -1,6 +1,7 @@
 package com.fahadali.oneos.ui
 
 import com.fahadali.oneos.session.AppUpdater
+import com.fahadali.oneos.session.OneiosDevices
 import com.fahadali.oneos.session.UpdateCheck
 
 class OneOsApplication : android.app.Application() {
@@ -19,5 +20,8 @@ class OneOsApplication : android.app.Application() {
         androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         AppUpdater.initVersionTracking(this)
         UpdateCheck.run(this)
+        // The OneiOS host-device list: the cached copy now (the iOS card decides from it), the daily refresh aside.
+        OneiosDevices.prime(this)
+        OneiosDevices.maybeFetch(this)
     }
 }

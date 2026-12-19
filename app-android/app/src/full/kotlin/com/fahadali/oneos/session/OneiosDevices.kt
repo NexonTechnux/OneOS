@@ -68,6 +68,16 @@ object OneiosDevices {
     }
 
     /**
+     * Publishes [current] now, on a thread of its own: a screen opened after a cold app start then sees the last
+     * fetched device list from the cache. Without it, [state] stays the built-in fallback until [maybeFetch] publishes,
+     * and [maybeFetch] is only asked from the iOS page, whose card is hidden until the list says otherwise.
+     */
+    fun prime(app: Context) {
+        val a = app.applicationContext
+        Thread({ publish(a) }, "oneos-devices-prime").start()
+    }
+
+    /**
      * Fetches the committed manifest when it is due ([force]: now, as Check again's side look): one small request on
      * a thread of its own, the answer cached and published. A look that got no answer stays silent.
      */
